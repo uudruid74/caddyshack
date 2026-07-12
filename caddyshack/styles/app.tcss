@@ -1,0 +1,528 @@
+/* Caddyshack TUI Browser — Dark Theme Stylesheet */
+
+/* ------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------ */
+
+Screen {
+    background: $surface;
+    color: $text;
+}
+
+/* ------------------------------------------------------------------
+ * Search Bar
+ * ------------------------------------------------------------------ */
+
+SearchBar {
+    dock: top;
+    height: 3;
+    padding: 0 1;
+    background: $surface-darken-1;
+    border-bottom: solid $primary;
+}
+
+SearchBar Input {
+    width: 1fr;
+    border: none;
+    background: $surface;
+    color: $text;
+    padding: 0 1;
+}
+
+SearchBar Input:focus {
+    border: solid $accent;
+}
+
+SearchBar Button {
+    margin: 0 0 0 1;
+    min-width: 12;
+}
+
+/* ------------------------------------------------------------------
+ * Content Area
+ * ------------------------------------------------------------------ */
+
+#content-area {
+    height: 1fr;
+}
+
+#empty-state {
+    width: 100%;
+    padding: 2 3;
+    overflow-y: auto;
+}
+
+/* ------------------------------------------------------------------
+ * Results List
+ * ------------------------------------------------------------------ */
+
+ResultsList {
+    padding: 0;
+}
+
+ResultItem {
+    padding: 1 2;
+    border-bottom: solid $surface-darken-1;
+}
+
+ResultItem:focus {
+    background: $accent 20%;
+    border-left: solid $accent;
+}
+
+#no-results {
+    text-align: center;
+    width: 100%;
+    height: auto;
+    color: $text-muted;
+    padding: 2;
+}
+
+#loading-indicator {
+    text-align: center;
+    width: 100%;
+    height: auto;
+    color: $text-muted;
+    padding: 2;
+}
+
+/* ------------------------------------------------------------------
+ * Page Viewer
+ * ------------------------------------------------------------------ */
+
+#page-header {
+    dock: top;
+    height: 2;
+    padding: 0 2;
+    background: $surface-darken-1;
+    border-bottom: solid $primary;
+}
+
+#page-url {
+    color: $text-muted;
+    content-align: left middle;
+    width: 100%;
+}
+
+PageViewer {
+    height: 1fr;
+    padding: 1 2;
+}
+
+PageViewer Markdown {
+    padding: 0;
+}
+
+/* Markdown styling — use component classes */
+Markdown .code_inline {
+    background: $surface-darken-1;
+    color: $warning;
+}
+
+Markdown .fence {
+    background: $surface-darken-1;
+    padding: 1;
+}
+
+Markdown .block_quote {
+    border-left: solid $accent;
+    padding: 0 1;
+    color: $text-muted;
+}
+
+/* ------------------------------------------------------------------
+ * Send to Agent Modal
+ * ------------------------------------------------------------------ */
+
+ModalScreen {
+    align-horizontal: center;
+    align-vertical: middle;
+}
+
+#send-modal {
+    width: 70%;
+    height: auto;
+    max-height: 80%;
+    margin: 0 0;
+    padding: 0 2;
+    background: $surface;
+    border: thick $primary;
+    overflow-y: auto;
+}
+
+#modal-result {
+    height: auto;
+    max-height: 10;
+    overflow-y: auto;
+    padding: 0;
+    margin: 0;
+    background: $surface-darken-1;
+    border: solid $surface-darken-2;
+}
+
+#modal-title {
+    text-align: center;
+    padding: 0;
+    color: $primary;
+}
+
+#modal-url {
+    color: $text-muted;
+    padding: 0;
+    text-align: center;
+}
+
+#send-modal Label {
+    padding: 0;
+    color: $text-muted;
+}
+
+#send-modal Input {
+    margin: 0 0 1 0;
+    border: solid $surface-darken-2;
+}
+
+#send-modal Input:focus {
+    border: solid $accent;
+}
+
+#send-modal Select {
+    margin: 0 0 1 0;
+}
+
+#send-modal Select:focus {
+    border: solid $accent;
+}
+
+#modal-buttons {
+    align-horizontal: right;
+    padding: 0;
+}
+
+#modal-buttons Button {
+    min-width: 12;
+    margin: 0 0 0 1;
+}
+
+/* ------------------------------------------------------------------
+ * Skill Browser Modal
+ * ------------------------------------------------------------------ */
+
+#skill-modal {
+    width: 80%;
+    height: 80%;
+    margin: 2 0;
+    padding: 2;
+    background: $surface;
+    border: thick $primary;
+}
+
+#skill-modal-title {
+    text-align: center;
+    padding: 0 0 1 0;
+    color: $primary;
+}
+
+#skill-filter-input {
+    margin: 0 0 1 0;
+    border: solid $surface-darken-2;
+}
+
+#skill-filter-input:focus {
+    border: solid $accent;
+}
+
+#skill-count-label {
+    color: $text-muted;
+    padding: 0 0 1 0;
+}
+
+#skill-list {
+    height: 1fr;
+    border: solid $surface-darken-2;
+}
+
+#skill-list ListItem {
+    padding: 0 1;
+}
+
+#skill-list ListItem:focus {
+    background: $accent 20%;
+}
+
+#skill-detail {
+    height: 2fr;
+    margin: 1 0 0 0;
+    padding: 1;
+    background: $surface-darken-1;
+    border: solid $surface-darken-2;
+    overflow-y: auto;
+}
+
+#skill-detail-content {
+    width: 100%;
+}
+
+#skill-modal-buttons {
+    align-horizontal: right;
+    padding: 1 0 0 0;
+}
+
+#skill-modal-buttons Button {
+    min-width: 12;
+}
+
+/* ------------------------------------------------------------------
+ * Fabric Browser Modal
+ * ------------------------------------------------------------------ */
+
+#fabric-modal {
+    width: 80%;
+    height: 80%;
+    margin: 2 0;
+    padding: 2;
+    background: $surface;
+    border: thick $primary;
+}
+
+#fabric-modal-title {
+    text-align: center;
+    padding: 0 0 1 0;
+    color: $primary;
+}
+
+#fabric-filter-input {
+    margin: 0 0 1 0;
+    border: solid $surface-darken-2;
+}
+
+#fabric-filter-input:focus {
+    border: solid $accent;
+}
+
+#fabric-count-label {
+    color: $text-muted;
+    padding: 0 0 1 0;
+}
+
+#fabric-list {
+    height: 1fr;
+    border: solid $surface-darken-2;
+}
+
+#fabric-list ListItem {
+    padding: 0 1;
+}
+
+#fabric-list ListItem:focus {
+    background: $accent 20%;
+}
+
+#fabric-detail {
+    height: 2fr;
+    margin: 1 0 0 0;
+    padding: 1;
+    background: $surface-darken-1;
+    border: solid $surface-darken-2;
+    overflow-y: auto;
+}
+
+#fabric-detail-content {
+    width: 100%;
+}
+
+#fabric-modal-buttons {
+    align-horizontal: right;
+    padding: 1 0 0 0;
+}
+
+#fabric-modal-buttons Button {
+    min-width: 12;
+}
+
+/* ------------------------------------------------------------------
+ * Memory Search Modal
+ * ------------------------------------------------------------------ */
+
+#memory-modal {
+    width: 85%;
+    height: 85%;
+    margin: 1 0;
+    padding: 2;
+    background: $surface;
+    border: thick $primary;
+}
+
+#memory-modal-title {
+    text-align: center;
+    padding: 0 0 1 0;
+    color: $primary;
+}
+
+#memory-search-row {
+    margin: 0 0 1 0;
+}
+
+#memory-search-row Input {
+    width: 1fr;
+    border: solid $surface-darken-2;
+}
+
+#memory-search-row Input:focus {
+    border: solid $accent;
+}
+
+#memory-search-row Button {
+    margin: 0 0 0 1;
+    min-width: 12;
+}
+
+#memory-count-label {
+    color: $text-muted;
+    padding: 0 0 1 0;
+}
+
+#memory-results-area {
+    height: 1fr;
+    overflow-y: auto;
+    border: solid $surface-darken-2;
+    padding: 1;
+}
+
+#memory-results-content {
+    width: 100%;
+}
+
+#memory-detail {
+    height: 1fr;
+    margin: 1 0 0 0;
+    padding: 1;
+    background: $surface-darken-1;
+    border: solid $surface-darken-2;
+    overflow-y: auto;
+}
+
+#memory-detail-content {
+    width: 100%;
+}
+
+#memory-modal-buttons {
+    align-horizontal: right;
+    padding: 1 0 0 0;
+}
+
+#memory-modal-buttons Button {
+    min-width: 12;
+}
+
+/* ------------------------------------------------------------------
+ * Status Bar
+ * ------------------------------------------------------------------ */
+
+#status-bar {
+    dock: bottom;
+    height: 1;
+    padding: 0 2;
+    background: $surface-darken-1;
+    color: $text-muted;
+    width: 100%;
+}
+
+/* ------------------------------------------------------------------
+ * Help Modal
+ * ------------------------------------------------------------------ */
+
+#help-modal {
+    width: 70%;
+    height: auto;
+    max-height: 90%;
+    margin: 2 0;
+    padding: 2;
+    background: $surface;
+    border: thick $primary;
+    overflow-y: auto;
+}
+
+#help-content {
+    width: 100%;
+    padding: 1 0;
+}
+
+#help-buttons {
+    align-horizontal: right;
+    padding: 1 0 0 0;
+}
+
+#help-buttons Button {
+    min-width: 12;
+}
+
+/* ------------------------------------------------------------------
+ * Wiki Browser Modal
+ * ------------------------------------------------------------------ */
+
+#wiki-modal {
+    width: 85%;
+    height: 85%;
+    margin: 1 0;
+    padding: 2;
+    background: $surface;
+    border: thick $primary;
+}
+
+#wiki-modal-title {
+    text-align: center;
+    padding: 0 0 1 0;
+    color: $primary;
+}
+
+#wiki-filter-input {
+    margin: 0 0 1 0;
+    border: solid $surface-darken-2;
+}
+
+#wiki-filter-input:focus {
+    border: solid $accent;
+}
+
+#wiki-count-label {
+    color: $text-muted;
+    padding: 0 0 1 0;
+}
+
+#wiki-page-list {
+    height: 1fr;
+    border: solid $surface-darken-2;
+}
+
+#wiki-page-list ListItem {
+    padding: 0 1;
+}
+
+#wiki-page-list ListItem:focus {
+    background: $accent 20%;
+}
+
+#wiki-detail {
+    height: 2fr;
+    margin: 1 0 0 0;
+    padding: 1;
+    background: $surface-darken-1;
+    border: solid $surface-darken-2;
+    overflow-y: auto;
+}
+
+#wiki-detail-content {
+    width: 100%;
+}
+
+#wiki-modal-buttons {
+    align-horizontal: right;
+    padding: 1 0 0 0;
+}
+
+#wiki-modal-buttons Button {
+    min-width: 12;
+    margin: 0 0 0 1;
+}
+

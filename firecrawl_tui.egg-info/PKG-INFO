@@ -1,0 +1,104 @@
+Metadata-Version: 2.4
+Name: firecrawl-tui
+Version: 0.1.0
+Summary: A terminal UI browser powered by Firecrawl with Hermes agent integration
+License: MIT
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: textual>=0.40.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: pyyaml>=6.0
+
+# Firecrawl-tui 🔥
+
+> *Terminal web browser that doubles as your Hermes Knowledge Browser.*
+
+A Textual-based TUI that talks to a local Firecrawl instance for search and page scraping, with deep Hermes Memory OS integration. Search the web, browse pages as markdown, and feed content directly into every agent's knowledge — all from the terminal.
+
+## Features
+
+### Web Browser
+- **Search** — Firecrawl-powered web search with markdown results
+- **Scrape** — View any URL as clean markdown in the terminal
+- **Navigate** — Click links, open in external browser (`o`), navigate back (`Backspace`)
+- **Tab through** Search bar, results list, page viewer
+
+### Hermes Knowledge Browser
+- **Browse Skills** (`v`) — Search and view all installed Hermes skills inline
+- **Browse Fabric** — Search fabric entries, facts, and per-profile memory
+- **Feed to Memory** (`m`) — One key. Scrapes the current page and writes it as a fabric entry. **Every agent now knows it.** No LLM cost, no manual ingestion.
+- **Send to Agent** (`s`) — Send the current page to a Hermes agent with your prompt. "Install this for me", "Summarize this", "Research this further"
+- **Edit** (`e`) — Open any file in `$EDITOR`
+
+### Memory OS Integration
+If Memory OS tools are available, the knowledge search covers:
+- Skills (from `skills_list`)
+- Fabric entries (from `fabric_recall`)
+- Facts (from `fact_store`)
+- Memory per profile (from `session_search`)
+
+If Memory OS is not installed, those sections show a greyed-out "Install Memory OS" link pointing to the GitHub repo.
+
+## Keyboard Reference
+
+| Key | Action |
+|---|---|
+| `Enter` | Search / Open result |
+| `j` / `k` | Navigate results |
+| `Arrow Up/Down` | Navigate results |
+| `o` | Open in external browser |
+| `s` | Send to agent |
+| `m` | Feed page to memory |
+| `e` | Edit in editor |
+| `Backspace` | Go back |
+| `F1` | Help / hotkeys |
+| `Tab` | Cycle focus between panes |
+| `Esc` | Close modal |
+
+## Requirements
+
+- Python 3.11+
+- Firecrawl (local Docker instance recommended)
+- Hermes Agent (for Memory OS features)
+- Textual 0.40+
+
+## Quick Start
+
+```bash
+git clone https://github.com/uudruid74/firecrawl-tui
+cd firecrawl-tui
+pip install -e .
+firecrawl-tui
+```
+
+Configure your local Firecrawl endpoint in `~/.config/firecrawl-tui/config.yaml`.
+
+## Architecture
+
+```
+firecrawl_tui/
+├── app.py              # Main Textual App
+├── firecrawl_client.py # Firecrawl Python SDK wrapper
+├── hermes_client.py    # Hermes agent integration
+├── config.py           # YAML config
+├── actions.py          # Keyboard action handlers
+├── screens/
+│   ├── search_screen.py      # Main search interface + docs landing page
+│   ├── page_screen.py        # Markdown page viewer
+│   └── send_to_agent.py      # Send-to-agent modal
+├── widgets/
+│   ├── search_bar.py
+│   ├── results_list.py
+│   ├── page_viewer.py
+│   └── status_bar.py
+└── styles/
+    └── app.tcss        # Dark theme
+```
+
+## Coined Terms
+
+- **Digital Sphincter Trail** — Snowflake Tor extension STUN errors spamming your screen. A little white dog dragging its ass across the terminal. Remove the extension to fix.
+
+---
+
+*Built with Hermes Agent and Firecrawl. Questions? r/HermesAgent*

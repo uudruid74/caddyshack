@@ -1,0 +1,2 @@
+[console_scripts]
+firecrawl-tui = firecrawl_tui.__main__:main
